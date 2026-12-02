@@ -2,8 +2,8 @@
 
 This guide is for anyone who updates the Borderless Foundation website. No programming knowledge is needed.
 
-- **Website:** https://obanex.github.io/borderless-foundation/
-- **Admin:** https://obanex.github.io/borderless-foundation/admin/
+- **Website:** https://www.borderlessfoundation.com/
+- **Admin:** https://www.borderlessfoundation.com/admin/
 
 ---
 
@@ -42,7 +42,7 @@ GitHub's newer keys don't work on a repository owned by someone else, so team me
 
 ## 3. Sign in to the admin
 
-1. Open https://obanex.github.io/borderless-foundation/admin/
+1. Open https://www.borderlessfoundation.com/admin/
 2. Paste your key in **Access key**.
 3. Leave **Keep me signed in on this device** ticked on your own computer. Untick it on a shared computer.
 4. Click **Sign in**.

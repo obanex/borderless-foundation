@@ -2,8 +2,8 @@
 
 Bilingual (English / French) website for the Borderless Foundation and its flagship entity, Borderless Opportunities.
 
-- **Live site:** https://obanex.github.io/borderless-foundation/
-- **Admin:** https://obanex.github.io/borderless-foundation/admin/ (see [ADMIN-GUIDE.md](ADMIN-GUIDE.md))
+- **Live site:** https://www.borderlessfoundation.com/
+- **Admin:** https://www.borderlessfoundation.com/admin/ (see [ADMIN-GUIDE.md](ADMIN-GUIDE.md))
 
 ## How it works
 
@@ -31,6 +31,10 @@ The admin signs in with a GitHub fine-grained access key (Contents: read and wri
 
 - To add an editable field, add it to the content JSON and describe it in `admin/schema.js`.
 - If the repository is renamed or moved, update `admin/config.js`.
+
+## Domain
+
+The site is served at www.borderlessfoundation.com (the `CNAME` file and the repository's Pages settings). DNS is on Cloudflare: four `A` records on the root (`185.199.108.153`–`185.199.111.153`) and `www` as a `CNAME` to `obanex.github.io`, all **DNS only** (grey cloud) so GitHub can renew the HTTPS certificate. The Zoho Mail records (MX, SPF, DKIM, DMARC) are separate and must be kept.
 
 ## Run it locally
 
