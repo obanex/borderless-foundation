@@ -39,7 +39,7 @@
 
   function subnav(active) {
     return '<nav class="subnav" aria-label="' + t("opp.nav.label") + '"><div class="container subnav-inner">' +
-      '<span class="subnav-brand">' + BF.entityName("Opportunities") + "</span><ul>" +
+      '<span class="subnav-brand">' + BF.entityLogo(DATA.entities.find((e) => e.flagship), "sm") + BF.entityName("Opportunities") + "</span><ul>" +
       SUBNAV.map(([path, key]) =>
         '<li><a href="#/opportunities' + (path ? "/" + path : "") + '"' + (path === active ? ' aria-current="page"' : "") + ">" + t(key) + "</a></li>"
       ).join("") + "</ul></div></nav>";

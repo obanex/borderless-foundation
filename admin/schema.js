@@ -180,14 +180,15 @@
             { key: "id", type: "id", label: "Short name", from: "name" },
             { key: "flagship", type: "checkbox", label: "Flagship entity" },
             { key: "planet", type: "select", label: "Planet colour", options: [["var(--gold)", "Gold"], ["var(--teal-600)", "Teal"], ["var(--cyan)", "Cyan"], ["var(--soft-blue)", "Soft blue"], ["#7fb7e8", "Light blue"]] },
-            { key: "icon", type: "select", label: "Icon", options: ICONS },
+            { key: "logo", type: "file", label: "Logo", hint: "A PNG with a transparent background looks best on the dark site. If empty, the planet colour and the icon below are used." },
+            { key: "icon", type: "select", label: "Icon (used when there is no logo)", options: ICONS },
             { key: "route", type: "select", label: "Button leads to", options: [["opportunities", "Opportunities"], ["services", "Services & Coaching"], ["ecosystem", "Ambassador application"], ["advertise", "Advertise / partnerships"], ["contact", "Contact"]] },
             { key: "short", type: "bi", label: "One-line description" },
             { key: "text", type: "bitext", label: "Description" },
             { key: "focus", type: "bilist", label: "Focus areas" },
             { key: "role", type: "bi", label: "Role in the ecosystem (short)" }
           ],
-          blank: () => ({ flagship: false, planet: "var(--cyan)", icon: "globe", route: "contact" })
+          blank: () => ({ flagship: false, planet: "var(--cyan)", logo: "", icon: "globe", route: "contact" })
         },
         {
           id: "ambassador", kind: "single", file: "content/foundation.json",
@@ -236,6 +237,7 @@
           help: "Links used across the site. Empty links lead to the Contact page, and empty social media links are hidden.",
           fields: [
             { key: "defaultLang", type: "select", label: "Language for first-time visitors", options: [["en", "English"], ["fr", "Français"]] },
+            { key: "logo", type: "file", label: "Foundation logo (symbol only)", hint: "Shown next to “Borderless Foundation” in the header and footer. A PNG with a transparent background looks best." },
             { key: "whatsappCommunity", type: "url", label: "WhatsApp community link" },
             { key: "whatsappChannel", type: "url", label: "WhatsApp channel link" },
             { key: "linkedin", type: "url", label: "LinkedIn" },

@@ -888,3 +888,16 @@ fieldset.field legend { margin-bottom: 7px; padding: 0; }
 .tr-service .price-note { margin: auto 0 14px; font-size: 0.85rem; font-weight: 600; color: var(--gold); }
 .tr-service .card-foot { margin-top: 0; }
 .input[type="date"] { color-scheme: dark; }
+
+/* ---------- Logos ---------- */
+img.brand-mark { object-fit: contain; }
+.entity-logo { display: block; flex: none; object-fit: contain; }
+.entity-logo--sm { width: 24px; height: 24px; }
+.entity-logo--md { width: 52px; height: 52px; }
+.entity-logo--lg { width: 60px; height: 60px; }
+.entity-logo--fill { width: 100%; height: 100%; }
+.eco-planet .orb--logo { background: none; box-shadow: none; filter: drop-shadow(0 0 12px var(--planet)); width: clamp(36px, 8vw, 58px); }
+.eco-planet:hover .orb--logo, .eco-planet[aria-pressed="true"] .orb--logo { box-shadow: none; filter: drop-shadow(0 0 18px var(--planet)); }
+.flow-list li { grid-template-columns: 24px 1fr; }
+.logo-title { display: flex; align-items: center; gap: 14px; }
+.subnav-brand { display: inline-flex; align-items: center; gap: 8px; }

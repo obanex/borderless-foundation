@@ -138,7 +138,9 @@
   const REGIONS = ["canada", "europe", "asia", "caribbean", "global"];
   const LEVELS = ["bachelor", "master", "phd"];
 
+  // The Foundation logo from Settings; the drawn orbit mark is the fallback.
   function brandMark() {
+    if (CONFIG.logo) return '<img class="brand-mark" src="' + esc(CONFIG.logo) + '" alt="">';
     return '<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">' +
       '<ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-20 24 24)" fill="none" stroke="#5fd4e6" stroke-width="1.6" opacity=".55"/>' +
       '<circle cx="24" cy="24" r="10" fill="#f2b84b"/>' +
@@ -155,6 +157,11 @@
 
   function entityName(name) {
     return '<span class="entity-name"><b>Borderless</b> <span>' + name + "</span></span>";
+  }
+
+  // An entity's logo, or the fallback markup when it has none.
+  function entityLogo(e, size, fallback) {
+    return e && e.logo ? '<img class="entity-logo entity-logo--' + size + '" src="' + esc(e.logo) + '" alt="" loading="lazy">' : (fallback || "");
   }
 
   /* ---------- Deadlines ---------- */
@@ -384,7 +391,7 @@
       '<section class="section--tight"><div class="container">' +
       '<div class="flagship-panel">' +
       '<div class="flagship-intro"><div class="eyebrow">' + t("home.flag.eyebrow") + "</div>" +
-      "<h2>" + entityName("Opportunities") + '</h2><p class="flagship-motto">' + t("home.flag.motto") + "</p>" +
+      '<h2 class="logo-title">' + entityLogo(flagship, "lg") + entityName("Opportunities") + '</h2><p class="flagship-motto">' + t("home.flag.motto") + "</p>" +
       "<p>" + t("home.flag.text") + "</p>" +
       '<a class="btn btn--gold" href="#/opportunities">' + t("home.flag.cta") + icon("arrow") + "</a></div>" +
       '<div class="flagship-tiles">' +
@@ -406,7 +413,7 @@
       '<div class="grid grid-4">' +
       others.map((e) =>
         '<a class="card entity-mini" href="#/ecosystem?entity=' + e.id + '" style="--planet:' + e.planet + '">' +
-        '<span class="planet-dot"></span><h3 style="margin-top:14px">' + entityName(e.name) + "</h3>" +
+        entityLogo(e, "md", '<span class="planet-dot"></span>') + '<h3 style="margin-top:14px">' + entityName(e.name) + "</h3>" +
         '<p class="mb-0">' + L(e.short) + "</p></a>"
       ).join("") +
       "</div>" +
@@ -544,7 +551,7 @@
       const angle = (-90 + (360 / n) * i) * Math.PI / 180;
       const x = 50 + 36 * Math.cos(angle), y = 50 + 36 * Math.sin(angle);
       return '<button type="button" class="eco-planet" data-entity="' + e.id + '" aria-pressed="' + (e === selected) + '" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + "%;--planet:" + e.planet + '">' +
-        '<span class="orb"></span><span>Borderless<br>' + e.name + "</span></button>";
+        (e.logo ? '<span class="orb orb--logo">' + entityLogo(e, "fill") + "</span>" : '<span class="orb"></span>') + "<span>Borderless<br>" + e.name + "</span></button>";
     }).join("");
 
     return pageHero(t("eco.title"), t("eco.sub")) +
@@ -562,7 +569,7 @@
       '<section class="section section--band"><div class="container" style="max-width:860px">' +
       '<div class="section-head"><div><h2>' + t("eco.how.title") + "</h2><p>" + t("eco.how.sub") + "</p></div></div>" +
       '<ul class="flow-list">' +
-      DATA.entities.map((e) => '<li style="--planet:' + e.planet + '"><span class="planet-dot"></span><span>' + entityName(e.name) + ' <span class="muted">→ ' + L(e.role) + "</span></span></li>").join("") +
+      DATA.entities.map((e) => '<li style="--planet:' + e.planet + '">' + entityLogo(e, "sm", '<span class="planet-dot"></span>') + "<span>" + entityName(e.name) + ' <span class="muted">→ ' + L(e.role) + "</span></span></li>").join("") +
       "</ul></div></section>" +
       '<section class="section" id="ambassador"><div class="container split">' +
       '<div><div class="eyebrow">' + t("eco.amb.eyebrow") + "</div><h2>" + t("eco.amb.title") + '</h2><p class="lead">' + t("eco.amb.text") + "</p>" +
@@ -578,7 +585,7 @@
     const routeLabel = { opportunities: "home.flag.cta", services: "nav.services", ecosystem: "eco.amb.cta", advertise: "nav.advertise", contact: "nav.contact" }[e.route] || "nav.ecosystem";
     const href = e.id === "ambassador" ? "#/contact?subject=ambassador" : "#/" + e.route;
     return '<div class="card entity-card fade-in" style="--planet:' + e.planet + ';padding:clamp(22px,3vw,32px)">' +
-      '<div class="entity-head"><span class="icon-bubble" style="color:' + e.planet + '">' + icon(e.icon) + "</span><div>" +
+      '<div class="entity-head">' + entityLogo(e, "lg", '<span class="icon-bubble" style="color:' + e.planet + '">' + icon(e.icon) + "</span>") + "<div>" +
       (e.flagship ? '<div class="flag">' + t("eco.flagship") + "</div>" : "") +
       '<h2 style="font-size:1.5rem;margin:0">' + entityName(e.name) + "</h2></div></div>" +
       '<p style="color:var(--text)">' + L(e.text) + '</p><ul class="check-list">' + L(e.focus).map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
@@ -840,7 +847,7 @@
     state, t, L, esc, normalize, matches, fmtDate, link, ext, icon,
     TYPE_ICON, TYPES, REGIONS, LEVELS,
     daysUntil, deadlineBadge, byDeadline,
-    callCard, articleCard, adSlot, pageHero, searchBar, field, formFooter, entityName, downloadButton, whatsappButton,
+    callCard, articleCard, adSlot, pageHero, searchBar, field, formFooter, entityName, entityLogo, downloadButton, whatsappButton,
     formStatus, formFields, mailForm, reachUs,
     routes: ROUTES, render, boot, main: $main
   };

@@ -16,6 +16,7 @@ assets/app.js         core + Foundation pages (home, growth, services, ecosystem
 assets/opportunities.js  Borderless Opportunities (hub, scholarship guides, open calls, toolkit, laureates, insights, search)
 assets/translation.js  translation & notarization service, with the document upload form
 assets/styles.css     design
+assets/logos/         Foundation and entity logos, favicon
 content/              ALL editable content, as JSON (edited from /admin)
   settings.json       links, default language, form service
   text/en.json, fr.json  interface text

@@ -4,6 +4,7 @@
       "id": "opportunities",
       "planet": "var(--gold)",
       "icon": "target",
+      "logo": "assets/logos/opportunities.png",
       "flagship": true,
       "route": "opportunities",
       "name": "Opportunities",
@@ -40,6 +41,7 @@
       "id": "consulting",
       "planet": "var(--teal-600)",
       "icon": "compass",
+      "logo": "assets/logos/consulting.png",
       "route": "services",
       "name": "Consulting",
       "short": {
@@ -77,6 +79,7 @@
       "id": "ambassador",
       "planet": "var(--cyan)",
       "icon": "users",
+      "logo": "assets/logos/ambassador.png",
       "route": "ecosystem",
       "name": "Ambassador",
       "short": {
@@ -110,6 +113,7 @@
       "id": "design",
       "planet": "var(--soft-blue)",
       "icon": "pen",
+      "logo": "assets/logos/design.png",
       "route": "advertise",
       "name": "Design",
       "short": {
@@ -145,6 +149,7 @@
       "id": "partnership",
       "planet": "#7fb7e8",
       "icon": "link",
+      "logo": "",
       "route": "advertise",
       "name": "Partnership",
       "short": {
