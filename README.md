@@ -36,6 +36,18 @@ The admin signs in with a GitHub fine-grained access key (Contents: read and wri
 
 The site is served at www.borderlessfoundation.com (the `CNAME` file and the repository's Pages settings). DNS is on Cloudflare: four `A` records on the root (`185.199.108.153`–`185.199.111.153`) and `www` as a `CNAME` to `obanex.github.io`, all **DNS only** (grey cloud) so GitHub can renew the HTTPS certificate. The Zoho Mail records (MX, SPF, DKIM, DMARC) are separate and must be kept.
 
+## Search engines
+
+Google ignores everything after `#` in an address, so every `#/…` link counts as the home page. To give each main section its own address in search results, `tools/make-pages.py` writes a copy of `index.html` per section (`/translation/`, `/opportunities/calls/`, …) and the same in French under `/fr/`, each with its own title, description and link-preview image (`assets/og-image.png`). It also writes `sitemap.xml` and `robots.txt`. The app opens the right section from the address when there is no `#`.
+
+Run it again after changing `index.html`, the page list at the top of the script, or the section titles and intros it reads from `content/text/`:
+
+```bash
+python3 tools/make-pages.py
+```
+
+The site is registered in Google Search Console as a Domain property; the sitemap is submitted there.
+
 ## Run it locally
 
 The content is loaded with `fetch`, so the site must be served over http:

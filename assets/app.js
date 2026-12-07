@@ -28,6 +28,11 @@
   function initialLang() {
     const fromUrl = new URLSearchParams(location.search).get("lang");
     if (LANGS.includes(fromUrl)) return fromUrl;
+    // Pages under /fr/ (see tools/make-pages.py) open in French, and links from them stay in French.
+    if (/^\/fr(\/|$)/.test(location.pathname)) {
+      try { localStorage.setItem(STORAGE_KEY, "fr"); } catch (e) { /* storage unavailable */ }
+      return "fr";
+    }
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (LANGS.includes(saved)) return saved;
@@ -757,8 +762,11 @@
 
   /* ---------- Router ---------- */
 
+  // Routes come from the hash (#/translation). Without one, the page address is used,
+  // so the search-engine pages (/translation/, /fr/translation/) open on their section.
   function parseHash() {
-    const raw = location.hash.replace(/^#\/?/, "");
+    const raw = location.hash.replace(/^#\/?/, "") ||
+      location.pathname.replace(/^\/(fr(\/|$))?/, "").replace(/(^|\/)index\.html$/, "").replace(/\/$/, "");
     const [path, qs] = raw.split("?");
     const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
     return { page: parts[0] || "home", parts: parts.slice(1), id: parts[1] || "", query: new URLSearchParams(qs || "") };
